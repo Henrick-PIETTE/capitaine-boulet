@@ -1,0 +1,62 @@
+{
+  "name": "capitaine-boulet",
+  "version": "1.0.0",
+  "description": "Capitaine Boulet — casse-briques pirate 3D en dix mondes",
+  "main": "desktop/main.cjs",
+  "private": true,
+  "author": "Capitaine Boulet",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "45.8.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.capitaineboulet.game",
+    "productName": "Capitaine Boulet",
+    "copyright": "Copyright © 2026 Capitaine Boulet",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist/windows",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "js/**/*",
+      "vendor/**/*",
+      "desktop/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Capitaine-Boulet-Installateur-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "installerLanguages": ["fr_FR"],
+      "language": "1036",
+      "displayLanguageSelector": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Capitaine Boulet",
+      "uninstallDisplayName": "Capitaine Boulet",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

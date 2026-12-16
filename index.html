@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#071d2c">
+  <title>Capitaine Boulet — Casse-briques pirate 3D</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Capitaine Boulet, jeu de casse-briques pirate en 3D">
+    <canvas id="game-canvas" width="1920" height="1080"></canvas>
+
+    <section id="hud" class="hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="wood-panel score-panel">
+          <span class="hud-label">BUTIN</span>
+          <strong id="score-value">000000</strong>
+          <span id="combo-value" class="combo"></span>
+        </div>
+        <div class="wood-panel level-panel">
+          <span class="hud-label">TRAVERSEE</span>
+          <strong>ZONE <span id="level-value">1</span><small> / 10</small></strong>
+          <span id="level-name" class="level-name">OCÉAN</span>
+        </div>
+        <div class="wood-panel lives-panel">
+          <span class="hud-label">EQUIPAGE</span>
+          <div id="lives-value" class="lives" aria-label="3 vies">☠ ☠ ☠</div>
+        </div>
+      </div>
+      <div id="active-powerups" class="active-powerups"></div>
+      <div id="toast" class="toast"></div>
+      <div class="hud-bottom">
+        <span><kbd>Q</kbd><kbd>D</kbd> ou <kbd>←</kbd><kbd>→</kbd> Rame</span>
+        <span><kbd>ESPACE</kbd> Lancer / Canonnade</span>
+        <span><kbd>P</kbd> Pause</span>
+      </div>
+    </section>
+
+    <div class="top-actions">
+      <button id="sound-button" class="icon-button" type="button" aria-label="Couper le son" title="Son">♪</button>
+      <button id="fullscreen-button" class="icon-button" type="button" aria-label="Plein écran" title="Plein écran">⛶</button>
+    </div>
+
+    <section id="overlay" class="overlay">
+      <div class="parchment-card">
+        <div class="rope-decoration"></div>
+        <p id="overlay-eyebrow" class="eyebrow">UN CASSE-BRIQUES CORSAIRE</p>
+        <h1 id="overlay-title"><span>CAPITAINE</span> BOULET</h1>
+        <div id="overlay-emblem" class="emblem" aria-hidden="true">☠</div>
+        <p id="overlay-text" class="overlay-text">Détruisez la flotte marchande, évitez les poissons volants et remplissez votre cale de doublons.</p>
+        <div id="menu-tips" class="menu-tips">
+          <div><b>SOURIS / Q · D</b><span>Diriger le ponton</span></div>
+          <div><b>ESPACE</b><span>Lancer & tirer</span></div>
+          <div><b>25 % DE BUTIN</b><span>Attrapez les bonus</span></div>
+        </div>
+        <button id="primary-button" class="primary-button" type="button">LEVER L'ANCRE</button>
+        <p id="overlay-footnote" class="footnote">Dix mondes · Audio procédural · Aucun téléchargement de média</p>
+      </div>
+    </section>
+
+    <div id="rotate-notice">Pour une meilleure traversée, utilisez un écran horizontal.</div>
+    <noscript>JavaScript doit être activé pour jouer à Capitaine Boulet.</noscript>
+  </main>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/environment.js"></script>
+  <script src="js/level-data.js"></script>
+  <script src="js/level-themes.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
